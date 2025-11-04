@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-parchment text-copy font-sans antialiased transition-colors duration-300 ease-out;
+  }
+
+  html.dark body {
+    @apply bg-night text-white;
+  }
+
+  a {
+    @apply text-accent hover:text-accent/80;
+  }
+}

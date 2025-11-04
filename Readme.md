@@ -1,60 +1,47 @@
-# 🏁 Desafio de programação - Vaga Front-End 🏁
+# YouTube Clone
 
-**Este teste tem por objetivos principais avaliar:**
+Modern YouTube-inspired UI built with React, Vite, Tailwind, and TypeScript.
 
-- Habilidades no desenvolvimento frontend
-- Conceitos de UI e UX aplicados
+## Available scripts
 
-****
+- `yarn dev` – start the Vite dev server (requires a `.env` file in the project root).
+- `yarn build` – type-check and create a production build.
+- `yarn lint` – run ESLint across the project.
+- `yarn lint:fix` – apply automatic ESLint fixes where possible.
+- `yarn preview` – preview the production build locally.
+- `yarn format` – format source files with Prettier.
+- `yarn format:check` – verify formatting without modifying files.
+- `yarn test` – run the Vitest unit test suite once.
+- `yarn test:watch` – watch mode for Vitest.
+- `yarn test:e2e` – execute the Playwright end-to-end suite (the dev server is launched automatically).
+- `yarn test:e2e:headed` – run Playwright in headed mode for debugging.
+- `yarn storybook` – launch Storybook on port 6006.
+- `yarn storybook:build` – produce a static Storybook build under `storybook-static`.
 
-## Instruções
+## Test and Storybook setup
 
-- Primeiro, faça um fork deste projeto para sua conta no Github (crie uma se você não possuir).
-- Em seguida, implemente o projeto tal qual descrito abaixo, em seu clone local.
-- Por fim, envie via email um arquivo patch para seu contato na Bycoders_.
+1. Install dependencies after pulling the latest `package.json` changes: `yarn install`.
+2. (First time only) install Playwright browsers: `yarn playwright install --with-deps`.
+3. Run `yarn test` for unit tests or `yarn test:e2e` for browser flows.
+4. Explore UI components in isolation with `yarn storybook`.
 
-****
+Vitest is configured with Testing Library and jsdom. Playwright uses the Vite dev server as its web server (see `playwright.config.ts`). Storybook is powered by the React Vite framework and loads Tailwind styles globally for faithful component rendering.
 
-## Desafio 🚀 🚀 🚀
+## Environment variables
 
-![screen](/image.png)
+Create a `.env` file in the project root with `VITE_YOUTUBE_API_KEY`. It needs Youtube v3 permission.
+Running `yarn dev` checks for the file before launching Vite and prints a clear message if it’s missing.
 
-O desafio consiste em criar um projeto com o design da imagem **acima**, utilizando a [API do YouTube](https://developers.google.com/youtube/v3)
+## YouTube API usage
 
-Utilize a [documentação](https://developers.google.com/youtube/v3/docs) para se orientar em como criar uma conta, logar no app, listar os vídeos do usuário, se inscrever em canais, enviar vídeos, ou o que mais você precisar.
+- `videos` (Data API v3) fetches the daily "Most Popular" catalog and augments search results with snippet/statistics data.
+- `channels` (Data API v3) provides channel thumbnails associated with each video.
+- `search` (Data API v3) powers keyword lookups before hydrating the full video metadata.
 
-O layout da **home** não precisa ser exatamente como o do wireframe. Você pode ficar a vontade para exibir os conteúdos/vídeos que achar melhor, desde que qualquer informação (vídeo, texto, cores, imagens) sejam exibidos de maneira organizada e bem distribuida entre a tela, fornecendo uma boa experiência para o usuário.
+## Tech stack
 
-**Antes de iniciar o teste**
-1. Crie um projeto no [console de desenvolvedor](https://console.developers.google.com/projectcreate) da **Google**
-2. Ative a [YouTube Data API v3](https://console.developers.google.com/apis/api/youtube.googleapis.com/overview) nele
-3. Crie uma credencial de acesso para que seu app possa se comunicar com a API
-
-**Requisitos esperados na entrega do teste**
-
-- [ ] Fornecer um mecanismo para o usuário poder pesquisar vídeos
-- [ ] Possuir home page que exiba algum conteúdo interessante para uma plataforma de vídeos
-- [ ] Fornecer uma estrutura de gerência do estado da aplicação
-- [ ] Possuir histórico das buscas realizadas (persistir localmente)
-
-**Requisitos extras** 
-
-- [ ] Permitir cadastro de usuário / login através da API do YouTube + OAuth2
-- [ ] Permitir upload de vídeo para a API do YouTube
-
-****
-
-## Pontos principais
-
-- Clean code
-- Conhecimento de boas práticas / design patterns
-- Demonstração de boa gestão do estado do app
-
-****
-
-## Pontos extras
-- Uso de frameworks / libs
-- Testes
-- Componetização do app
-- Uso de linters
-****
+- React 19, TypeScript, Vite
+- Tailwind CSS for styling
+- Vitest + Testing Library for unit/integration tests
+- Playwright for browser automation
+- Storybook for component-driven development
